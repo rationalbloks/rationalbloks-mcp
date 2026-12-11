@@ -58,12 +58,12 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 
-# The operator's secret store: the same folder deploy_all.py reads its .pem files
-# from. The token is never printed, echoed, or written anywhere by this script.
-PYPI_TOKEN_FILE = Path(
-    r"C:\Users\velos\OneDrive\RATIONALBLOKS\01_RELATIONAL_DATABLOK\00_CYBER_CRITICAL"
-    r"\PYPI_TOKEN_RATIONALBLOKS.txt"
-)
+# The operator's secret store: the folder .secrets of the workspace that holds this
+# repository beside the others, inside none of them, the same folder deploy_all.py
+# reads (SECRET_STORE). The token is never printed, echoed, or written anywhere by
+# this script.
+SECRET_STORE = REPO.parent / ".secrets"
+PYPI_TOKEN_FILE = SECRET_STORE / "PYPI_TOKEN_RATIONALBLOKS.txt"
 
 PACKAGE_NAME = "rationalbloks-mcp"
 
@@ -92,10 +92,7 @@ PACKAGE_NAME = "rationalbloks-mcp"
 SERVER_NAME = "com.rationalbloks/mcp"
 
 DNS_DOMAIN = "rationalbloks.com"
-DNS_KEY_FILE = Path(
-    r"C:\Users\velos\OneDrive\RATIONALBLOKS\01_RELATIONAL_DATABLOK\00_CYBER_CRITICAL"
-    r"\MCP_REGISTRY_DNS_KEY.pem"
-)
+DNS_KEY_FILE = SECRET_STORE / "MCP_REGISTRY_DNS_KEY.pem"
 
 # The public half of that key, exactly as it must appear in DNS. It is public by
 # nature, so it is committed: verify_dns_proof() compares the live TXT record against
