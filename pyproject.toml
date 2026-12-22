@@ -13,7 +13,6 @@ authors = [
     { name = "RationalBloks", email = "support@rationalbloks.com" }
 ]
 keywords = ["mcp", "ai", "backend", "database", "api", "graph", "neo4j", "claude", "cursor", "smithery"]
-mcpName = "com.rationalbloks/mcp"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",

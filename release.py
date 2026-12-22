@@ -269,10 +269,9 @@ def verify_manifests():
             + ", ".join(f"{name}={value}" for name, value in disagreeing.items())
         )
 
-    pyproject = (REPO / "pyproject.toml").read_text(encoding="utf-8")
-    if f'mcpName = "{SERVER_NAME}"' not in pyproject:
-        raise RuntimeError(f"pyproject.toml must carry mcpName = \"{SERVER_NAME}\"")
-
+    # The MCP Registry proves a PyPI package is the server's by this marker in the package's README (its
+    # description on PyPI). pyproject.toml carries no such key: [project] takes the packaging standard's
+    # keys alone, and the registry never reads it.
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     if f"<!-- mcp-name: {SERVER_NAME} -->" not in readme:
         raise RuntimeError(f"README.md must carry the <!-- mcp-name: {SERVER_NAME} --> tag")
