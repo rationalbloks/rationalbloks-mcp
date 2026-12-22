@@ -112,7 +112,7 @@ CRITICAL SCHEMA RULES:
 
 ## 1. FLAT FORMAT (REQUIRED)
 
-✅ CORRECT:
+CORRECT:
 {
   "projects": {
     "name": {"type": "string", "max_length": 100, "required": true, "unique": true},
@@ -124,7 +124,7 @@ CRITICAL SCHEMA RULES:
   }
 }
 
-❌ WRONG (DO NOT nest under 'fields'):
+WRONG (DO NOT nest under 'fields'):
 {
   "projects": {
     "fields": {
@@ -154,8 +154,8 @@ CRITICAL SCHEMA RULES:
 
 ## 4. User Authentication
 
-❌ NEVER create: users, customers, employees, members tables
-✅ USE: built-in app_users table with foreign keys
+NEVER create: users, customers, employees, members tables
+USE: built-in app_users table with foreign keys
 
 Example:
 {
@@ -536,8 +536,8 @@ CRITICAL SCHEMA RULES - FOLLOW EXACTLY:
 ═══════════════════════════════════════════════════════════════════════════
 
 1. FLAT FORMAT (REQUIRED):
-   ✅ CORRECT: {{"users": {{"email": {{"type": "string", "max_length": 255}}}}}}
-   ❌ WRONG: {{"users": {{"fields": {{"email": {{"type": "string"}}}}}}}}
+   CORRECT: {{"users": {{"email": {{"type": "string", "max_length": 255}}}}}}
+   WRONG: {{"users": {{"fields": {{"email": {{"type": "string"}}}}}}}}
    DO NOT nest under 'fields' key!
 
 2. FIELD TYPE REQUIREMENTS:
@@ -553,8 +553,8 @@ CRITICAL SCHEMA RULES - FOLLOW EXACTLY:
    • row_version (integer: the row's version, 1 on insert and one more on every update)
 
 4. USER AUTHENTICATION:
-   ❌ NEVER create "users", "customers", "employees", "members" tables
-   ✅ USE built-in app_users table
+   NEVER create "users", "customers", "employees", "members" tables
+   USE built-in app_users table
 
    Example:
    {{
@@ -625,32 +625,32 @@ COMMON SCHEMA ERRORS:
 ═══════════════════════════════════════════════════════════════════════════
 
 1. NESTED 'fields' KEY:
-   ❌ {{"users": {{"fields": {{"email": {{...}}}}}}}}
-   ✅ {{"users": {{"email": {{...}}}}}}
+   WRONG: {{"users": {{"fields": {{"email": {{...}}}}}}}}
+   RIGHT: {{"users": {{"email": {{...}}}}}}
 
 2. MISSING TYPE PROPERTY:
-   ❌ {{"name": {{"required": true}}}}
-   ✅ {{"name": {{"type": "string", "max_length": 100, "required": true}}}}
+   WRONG: {{"name": {{"required": true}}}}
+   RIGHT: {{"name": {{"type": "string", "max_length": 100, "required": true}}}}
 
 3. STRING WITHOUT max_length:
-   ❌ {{"email": {{"type": "string"}}}}
-   ✅ {{"email": {{"type": "string", "max_length": 255}}}}
+   WRONG: {{"email": {{"type": "string"}}}}
+   RIGHT: {{"email": {{"type": "string", "max_length": 255}}}}
 
 4. DECIMAL WITHOUT precision/scale:
-   ❌ {{"price": {{"type": "decimal"}}}}
-   ✅ {{"price": {{"type": "decimal", "precision": 10, "scale": 2}}}}
+   WRONG: {{"price": {{"type": "decimal"}}}}
+   RIGHT: {{"price": {{"type": "decimal", "precision": 10, "scale": 2}}}}
 
 5. USING "timestamp" INSTEAD OF "datetime":
-   ❌ {{"created": {{"type": "timestamp"}}}}
-   ✅ {{"created": {{"type": "datetime"}}}}
+   WRONG: {{"created": {{"type": "timestamp"}}}}
+   RIGHT: {{"created": {{"type": "datetime"}}}}
 
 6. DEFINING AUTOMATIC FIELDS:
-   ❌ {{"id": {{...}}}}, {{"created_at": {{...}}}}, {{"updated_at": {{...}}}}, {{"row_version": {{...}}}}
-   ✅ Don't define these - they're automatic. A column of your own named row_version is renamed with patch_schema rename_field
+   WRONG: {{"id": {{...}}}}, {{"created_at": {{...}}}}, {{"updated_at": {{...}}}}, {{"row_version": {{...}}}}
+   RIGHT: Don't define these - they're automatic. A column of your own named row_version is renamed with patch_schema rename_field
 
 7. CREATING users/customers/employees TABLE:
-   ❌ {{"users": {{"email": {{...}}, "password": {{...}}}}}}
-   ✅ Use app_users pattern with foreign key
+   WRONG: {{"users": {{"email": {{...}}, "password": {{...}}}}}}
+   RIGHT: Use app_users pattern with foreign key
 
 CHECK ALL THESE ISSUES and provide the corrected schema:""",
                     ),
