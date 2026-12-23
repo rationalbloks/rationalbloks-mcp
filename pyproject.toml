@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -7,7 +7,8 @@ name = "rationalbloks-mcp"
 version = "0.18.4"
 description = "RationalBloks MCP Server - Deploy production REST APIs and Neo4j Graph APIs in minutes: projects, schemas, deployments, modules, object storage, and graph data."
 readme = "README.md"
-license = {text = "Proprietary"}
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [
     { name = "RationalBloks", email = "support@rationalbloks.com" }
@@ -16,7 +17,6 @@ keywords = ["mcp", "ai", "backend", "database", "api", "graph", "neo4j", "claude
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "License :: Other/Proprietary License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
